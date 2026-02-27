@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>Admin Dashboard</h2>
+</nav>
+
+<div class="form-container">
+  <h3>All Complaints</h3>
+  <div id="complaints"></div>
+</div>
+
+<script>
+fetch("/admin/check")
+  .then(res => res.json())
+  .then(data => {
+    if (!data.loggedIn) {
+      alert("Admins only!");
+      window.location.href = "admin-login.html";
+    }
+  });
+
+fetch("/complaints/all")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("complaints").innerHTML =
+      data.map(c => `<p><b>${c.subject}</b> - ${c.status}</p>`).join("");
+  });
+</script>
+
+</body>
+</html>
